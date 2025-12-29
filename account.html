@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Settings</title>
+    <link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+<div class="settings-container">
+    <h2>Account Settings</h2>
+
+        <div class="password-box">
+            <input  required  type="password" id="passwordField" placeholder="Enter Old password" >
+            <span class="toggle-eye" onclick="togglePassword()">👁️</span>
+        </div>
+
+    <form>
+        <label></label>
+        <input required type="text" placeholder="Enter your username">
+
+        <label></label>
+        <input required type="email" placeholder="Enter your email">
+
+        
+        <div class="password-box">
+            <input required type="password" id="passwordField" placeholder="Enter new password">
+            <span class="toggle-eye" onclick="togglePassword()">👁️</span>
+        </div>
+        <label></label>
+        <div class="password-box">
+            <input required type="password" id="passwordField" placeholder=" confirm new password">
+            <span class="toggle-eye" onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</div>
+
+<script>
+function togglePassword() {
+    const passField = document.getElementById("passwordField");
+    passField.type = (passField.type === "password") ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

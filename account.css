@@ -1,0 +1,117 @@
+/* Reset basic styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d47a1; /* POS blue background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #f9fafb;
+}
+
+/* Container */
+.settings-container {
+    background-color: #1e3a8a; /* Darker blue card */
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    width: 420px;
+    text-align: right; /* keep layout rtl */
+}
+
+/* Title */
+.settings-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #f9fafb;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+/* Form styles */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Input fields */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #374151; /* darker border */
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #1e40af; /* dark blue input */
+    color: #f9fafb;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    text-align: left; /* placeholder and text from left */
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: #cbd5e1; /* light gray placeholder */
+    text-align: left; /* force placeholder text left */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #3b82f6; /* bright blue highlight */
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+}
+
+/* Password box with eye */
+.password-box {
+    position: relative;
+}
+
+.password-box .toggle-eye {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #cbd5e1;
+    user-select: none;
+}
+
+.password-box input {
+    width: 100%;
+}
+
+/* Submit button */
+button[type="submit"] {
+    padding: 12px 15px;
+    background-color: #3b82f6; /* bright blue POS style */
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #2563eb; /* darker blue hover */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Optional: Responsive for smaller screens */
+@media (max-width: 450px) {
+    .settings-container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,95 @@
+/* ===== Body & Background ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #002080, #0055ff);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Page Containers ===== */
+.page {
+    display: none;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: #003399; /* خلفية زرقاء داكنة للصفحة */
+    padding: 50px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* ===== Active Page ===== */
+.page.active { display: flex; }
+
+/* ===== Headings ===== */
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== Inputs & Textarea ===== */
+input, textarea {
+    width: 300px;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+textarea { resize: none; height: 100px; }
+
+/* ===== Buttons ===== */
+button {
+    width: 320px;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #0066ff, #00aaff);
+    color: white;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #0099ff, #00d0ff);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== Error & Notes ===== */
+#error {
+    color: #ff6666;
+    margin-top: 10px;
+}
+
+#note {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+/* ===== Users List Buttons ===== */
+#usersContainer button {
+    width: 250px;
+    margin: 5px 0;
+    background: linear-gradient(90deg, #0044cc, #0077ff);
+}
+
+#usersContainer button:hover {
+    background: linear-gradient(90deg, #0066ff, #00aaff);
+}

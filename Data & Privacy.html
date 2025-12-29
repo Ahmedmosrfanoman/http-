@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Privacy Control</title>
+<style>
+/* ===== Body & Background ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #002080, #0055ff);
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Page Containers ===== */
+.page {
+    display: none;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    padding: 50px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Active Page ===== */
+.page.active { display: flex; }
+
+/* ===== Inputs & Buttons ===== */
+input, textarea {
+    width: 300px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+textarea { resize: none; height: 100px; }
+
+button {
+    width: 320px;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #002fff, #00aaff);
+    color: white;
+    font-size: 17px;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #005eff, #00d0ff);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Password Page ===== -->
+<div id="verifyPage" class="page active">
+    <h2>🔐 Data Privacy Access</h2>
+    <input type="password" id="passwordInput" placeholder="Enter password">
+    <button onclick="verifyAccess()">Continue</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- ===== Users List Page ===== -->
+<div id="userListPage" class="page">
+    <h3>👥 Registered Users</h3>
+    <div id="usersContainer"></div>
+</div>
+
+<!-- ===== User Form Page ===== -->
+<div id="userFormPage" class="page">
+    <h3 id="formTitle"></h3>
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="text" id="phone" placeholder="Phone"><br>
+    <input type="text" id="address" placeholder="Address"><br>
+    <textarea id="security" placeholder="Security Settings"></textarea><br>
+    <button id="saveBtn" onclick="saveChanges()">Save Changes</button>
+    <p id="note"></p>
+</div>
+
+<script>
+// ===== Fake Users Database =====
+let users = [
+    // {password:"userpass", name:"John Doe", email:"john@example.com", phone:"0101111222", address:"Egypt", security:"2FA Enabled"}
+];
+
+// ===== Show Page =====
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+// ===== Verify Password =====
+function verifyAccess(){
+    let pass = document.getElementById("passwordInput").value;
+    document.getElementById("error").innerText = "";
+
+    // View Only Mode
+    if(pass === "12345"){
+        showUserForm({name:"",email:"",phone:"",address:"",security:""}, false);
+        showPage('userFormPage');
+        document.getElementById("note").innerText = "View-Only Mode ❌";
+        document.getElementById("saveBtn").style.display = "none";
+        return;
+    }
+
+    // Admin Mode
+    if(pass === "000005123"){
+        showPage('userListPage');
+        loadUsersForAdmin();
+        return;
+    }
+
+    // Real User Account
+    let account = users.find(u => u.password === pass);
+    if(account){
+        showUserForm(account, true);
+        showPage('userFormPage');
+        return;
+    }
+
+    document.getElementById("error").innerText = "Incorrect password ❌";
+}
+
+// ===== Admin - Load Users =====
+function loadUsersForAdmin(){
+    let box = document.getElementById("usersContainer");
+    box.innerHTML = "";
+    if(users.length===0){
+        box.innerHTML = "<p>No registered users found ❌</p>";
+        return;
+    }
+    users.forEach((u,i)=>{
+        box.innerHTML += `<p><button onclick="showUserForm(users[${i}], true); showPage('userFormPage')">Edit ${u.name}</button></p>`;
+    });
+}
+
+// ===== Show User Form =====
+function showUserForm(user, editable){
+    document.getElementById("formTitle").innerText = editable ? "Edit User Data" : "View User Data";
+    document.getElementById("name").value = user.name;
+    document.getElementById("email").value = user.email;
+    document.getElementById("phone").value = user.phone;
+    document.getElementById("address").value = user.address;
+    document.getElementById("security").value = user.security;
+
+    document.getElementById("name").disabled = !editable;
+    document.getElementById("email").disabled = !editable;
+    document.getElementById("phone").disabled = !editable;
+    document.getElementById("address").disabled = !editable;
+    document.getElementById("security").disabled = !editable;
+}
+
+// ===== Save Changes =====
+function saveChanges(){
+    alert("✔️ Data Updated Successfully (Simulated)");
+}
+</script>
+
+</body>
+</html>

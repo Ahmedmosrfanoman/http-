@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login System</title>
+<link rel="stylesheet" href="Activity & History.css">
+
+</head>
+<body>
+
+<div class="box">
+  <h2><i>🔍 Search History </i></h2>
+
+  <!-- Password Input -->
+  <form onsubmit="checkAccess(event)">
+    <input type="password" id="passwordInput" placeholder="Enter password" required>
+    <button type="submit">Continue</button>
+  </form>
+
+  <p id="msg" style="color:red;"></p>
+
+  <!-- Admin View -->
+  <div id="adminView" style="display:none;">
+    <h3>👥 Registered Users</h3>
+    <div id="registeredUsers"></div>
+  </div>
+
+  <!-- View-Only Mode -->
+  <div id="viewOnly" style="display:none;">
+    <h3>🔍 Recent Searches (View Only)</h3>
+    <div id="viewSearches"></div>
+  </div>
+
+  <!-- User Profile -->
+  <div id="userProfile" style="display:none;">
+    <h3 id="userTitle"></h3>
+    <div id="userSearches"></div>
+  </div>
+
+</div>
+
+<script>
+/* 
+  Users will load from the database later when you connect the backend.
+  Keep empty for now. After connection you will fill it with real user data.
+*/
+let users = []; 
+
+/* 
+  Example searches for the view-only mode (no editing).
+*/
+let viewOnlySearches = ["Search 1","Search 2","Search 3"];
+
+function checkAccess(e){
+  e.preventDefault();
+  let pass = document.getElementById("passwordInput").value.trim();
+  let msg = document.getElementById("msg");
+  msg.innerText = "";
+
+  // Hide all sections before showing the correct one
+  document.getElementById("adminView").style.display="none";
+  document.getElementById("viewOnly").style.display="none";
+  document.getElementById("userProfile").style.display="none";
+
+  // 🔐 Admin Access - Shows registered users only
+  if(pass === "000005123"){
+    let container = document.getElementById("registeredUsers");
+    container.innerHTML = "";
+
+    if(users.length === 0){
+      container.innerHTML = "<p>⚠️ No registered users found</p>";
+    } else {
+      users.forEach(u=>{
+        container.innerHTML += `<p>👤 ${u.name}</p>`;
+      });
+    }
+
+    document.getElementById("adminView").style.display = "block";
+    return;
+  }
+
+  // 👁️ View-Only Mode (No Editing Allowed)
+  if(pass === "12345"){
+    let box = document.getElementById("viewSearches");
+    box.innerHTML = "";
+    viewOnlySearches.forEach(s=>{
+      box.innerHTML += `<p>• ${s}</p>`;
+    });
+    document.getElementById("viewOnly").style.display = "block";
+    return;
+  }
+
+  // 👤 Logged User - Show their personal search history
+  let account = users.find(u => u.password === pass);
+  if(account){
+    document.getElementById("userTitle").innerText = `📁 User Profile`;
+    let box = document.getElementById("userSearches");
+    box.innerHTML = "";
+
+    if(account.searches.length === 0){
+      box.innerHTML = "<p>No search history found</p>";
+    } else {
+      account.searches.forEach(s=>{
+        box.innerHTML += `<p>• ${s}</p>`;
+      });
+    }
+    document.getElementById("userProfile").style.display = "block";
+    return;
+  }
+
+  // ❌ Wrong Password
+  msg.innerText = "❌ Incorrect password";
+}
+</script>
+
+</body>
+</html>

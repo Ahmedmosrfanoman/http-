@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Manager - Real Users Only</title>
+<link rel="stylesheet" href="Profile.css">
+</head>
+<body>
+
+<!-- ==== Verify Box ==== -->
+<div class="box" id="verifyBox">
+    <h2>Verify Identity</h2>
+    <p>Please enter your password:</p>
+    <input type="password" id="passInput" placeholder="Enter password">
+    <button onclick="checkPass()">Continue</button>
+    <p id="msg" class="err"></p>
+</div>
+
+<!-- ==== Admin User List ==== -->
+<div class="box" id="userList">
+    <h2>Admin Panel - User Selection</h2>
+    <select id="usersDropdown"></select>
+    <button onclick="openProfile()">Edit Selected Profile</button>
+</div>
+
+<!-- ==== Profile Box ==== -->
+<div class="box" id="profileBox">
+    <h2>User Profile</h2>
+    <img src="https://via.placeholder.com/120" id="profileImg" class="profile-pic">
+    <input type="file" id="uploadImg" accept="image/*">
+
+    <label>Full Name</label>
+    <input type="text" id="name">
+
+    <label>Email</label>
+    <input type="email" id="email">
+
+    <label>Bio</label>
+    <textarea id="bio"></textarea>
+
+    <button id="saveBtn">Save Changes</button>
+</div>
+
+<script>
+// ==== Users array (empty initially) ====
+let users = [];  // هنا هيكونوا المستخدمين الحقيقيين
+
+let currentUser = null;
+
+// Show verify box initially
+document.getElementById("verifyBox").style.display = "block";
+
+// ==== Check Password ====
+function checkPass(){
+    const pass = document.getElementById("passInput").value;
+    const verifyBox = document.getElementById("verifyBox");
+    const profileBox = document.getElementById("profileBox");
+    const userListBox = document.getElementById("userList");
+
+    if(pass === "12345"){
+        // view only - empty fields
+        verifyBox.style.display = "none";
+        profileBox.style.display = "block";
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("bio").value = "";
+
+        document.getElementById("name").disabled = true;
+        document.getElementById("email").disabled = true;
+        document.getElementById("bio").disabled = true;
+        document.getElementById("uploadImg").disabled = true;
+
+        document.getElementById("saveBtn").style.background="#999";
+        document.getElementById("saveBtn").style.cursor="not-allowed";
+        document.getElementById("saveBtn").onclick = ()=> alert("❌ You are in view-only mode!");
+    }
+    else if(pass === "000005123"){
+        // admin panel
+        verifyBox.style.display = "none";
+        userListBox.style.display = "block";
+
+        const dropdown = document.getElementById("usersDropdown");
+        dropdown.innerHTML = "";
+
+        if(users.length === 0){
+            const option = document.createElement("option");
+            option.value = "";
+            option.text = "No registered users";
+            dropdown.appendChild(option);
+        } else {
+            users.forEach((u,i)=> {
+                const option = document.createElement("option");
+                option.value = i;
+                option.text = u.name;
+                dropdown.appendChild(option);
+            });
+        }
+    }
+    else{
+        document.getElementById("msg").innerText = "❌ Incorrect password!";
+    }
+}
+
+// ==== Open selected profile ====
+function openProfile(){
+    if(users.length === 0) return alert("❌ No registered users to edit.");
+
+    const idx = document.getElementById("usersDropdown").value;
+    if(idx === "") return;
+
+    currentUser = users[idx];
+
+    document.getElementById("userList").style.display = "none";
+    const profileBox = document.getElementById("profileBox");
+    profileBox.style.display = "block";
+
+    // Fill fields
+    document.getElementById("name").value = currentUser.name;
+    document.getElementById("email").value = currentUser.email;
+    document.getElementById("bio").value = currentUser.bio;
+    document.getElementById("profileImg").src = currentUser.img;
+
+    document.getElementById("name").disabled = false;
+    document.getElementById("email").disabled = false;
+    document.getElementById("bio").disabled = false;
+    document.getElementById("uploadImg").disabled = false;
+
+    document.getElementById("uploadImg").addEventListener("change", function(){
+        const reader = new FileReader();
+        reader.onload = (e)=> document.getElementById("profileImg").src = e.target.result;
+        reader.readAsDataURL(this.files[0]);
+    });
+
+    document.getElementById("saveBtn").onclick = () => {
+        // Update user data
+        currentUser.name = document.getElementById("name").value;
+        currentUser.email = document.getElementById("email").value;
+        currentUser.bio = document.getElementById("bio").value;
+        currentUser.img = document.getElementById("profileImg").src;
+        alert("✅ Profile updated successfully!");
+    };
+}
+</script>
+
+</body>
+</html>

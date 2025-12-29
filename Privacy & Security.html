@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Security Platform</title>
+<link rel="stylesheet" href="Privacy & Security.css">
+</head>
+<body>
+
+
+<div class="box" id="securityBox">
+    <h2>🔐 User Security Verification</h2>
+    <form id="securityForm">
+        <input type="password" id="passwordInput" placeholder="Enter Password" required>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="msg" class="msg"></p>
+</div>
+
+<div class="box" id="adminPanel" style="display:none;">
+    <h2>🛡 Admin Panel</h2>
+    <select id="userList" onchange="loadSelectedUser()">
+        <option value="">-- Select Registered User --</option>
+    </select>
+    <div id="adminEditArea" style="display:none;">
+        <input type="password" id="adminNew" placeholder="New Password">
+        <input type="password" id="adminConfirm" placeholder="Confirm Password">
+        <button onclick="adminUpdate()">Update User</button>
+        <p id="adminMsg" class="msg"></p>
+    </div>
+    <p id="noUsersMsg" class="msg"></p>
+</div>
+
+<div class="box" id="editSecurityBox" style="display:none;">
+    <h2>🔑 Edit Your Password</h2>
+    <input type="password" id="oldPass" placeholder="Old Password">
+    <input type="password" id="newPass" placeholder="New Password">
+    <input type="password" id="confirmPass" placeholder="Confirm Password">
+    <button onclick="updateMyPassword()">Update</button>
+    <p id="editMsg" class="msg"></p>
+</div>
+
+<script>
+    // ===== Advanced: Reset LocalStorage if it contains default users =====
+let users = JSON.parse(localStorage.getItem('registeredUsers') || "[]");
+
+// إزالة أي مستخدم اسمه يحتوي على "User"
+users = users.filter(u => !u.name.toLowerCase().includes("user"));
+
+// إعادة حفظ البيانات بدون أسماء وهمية
+localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+// ===== بعد كده نكمل الكود الطبيعي =====
+function getUsers(){ return JSON.parse(localStorage.getItem('registeredUsers') || "[]"); }
+function saveUsers(users){ localStorage.setItem('registeredUsers', JSON.stringify(users)); }
+// ==== Advanced Users Management ====
+const usersKey = 'registeredUsers';
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem(usersKey) || "[]");
+}
+
+function saveUsers(users) {
+    localStorage.setItem(usersKey, JSON.stringify(users));
+}
+
+// تأكد LocalStorage فاضي بدون أسماء وهمية
+if(!localStorage.getItem(usersKey)) saveUsers([]);
+
+let currentUser = null;
+let selectedUserIndex = null;
+
+function hideAll() {
+    document.getElementById("securityBox").style.display="none";
+    document.getElementById("adminPanel").style.display="none";
+    document.getElementById("editSecurityBox").style.display="none";
+}
+
+// ==== Security Verification Form ====
+document.getElementById("securityForm").onsubmit = function(e){
+    e.preventDefault();
+    const pass = document.getElementById("passwordInput").value;
+    const users = getUsers();
+    hideAll();
+
+    if(pass === "12345"){
+        alert("View Only Access: You cannot edit users.");
+        document.getElementById("securityBox").style.display="block";
+    }
+    else if(pass === "000005123"){
+        document.getElementById("adminPanel").style.display="block";
+        loadUsersForAdmin();
+    }
+    else{
+        const idx = users.findIndex(u => u.password === pass);
+        if(idx !== -1){
+            currentUser = idx;
+            document.getElementById("editSecurityBox").style.display="block";
+        } else {
+            document.getElementById("securityBox").style.display="block";
+            document.getElementById("msg").innerText = "❌ Incorrect password!";
+        }
+    }
+}
+
+// ==== Update Own Password ====
+function updateMyPassword() {
+    const oldp = document.getElementById("oldPass").value;
+    const newp = document.getElementById("newPass").value;
+    const conf = document.getElementById("confirmPass").value;
+    const msg = document.getElementById("editMsg");
+    const users = getUsers();
+
+    if(!users[currentUser]) return msg.innerText="❌ User not found!";
+    if(oldp !== users[currentUser].password) return msg.innerText="❌ Old password incorrect!";
+    if(newp !== conf) return msg.innerText="❌ Passwords do not match!";
+    if(newp === "") return msg.innerText="❌ Password cannot be empty!";
+
+    users[currentUser].password = newp;
+    saveUsers(users);
+    msg.style.color="green";
+    msg.innerText="✅ Password updated!";
+}
+
+// ==== Admin Panel Functions ====
+function loadUsersForAdmin() {
+    const list = document.getElementById("userList");
+    list.innerHTML = `<option value="">-- Select Registered User --</option>`;
+    const users = getUsers();
+
+    if(users.length === 0){
+        document.getElementById("noUsersMsg").innerText="⚠️ No registered users in the platform";
+        return;
+    }
+
+    users.forEach((u, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.text = u.name; // فقط المستخدمين الفعليين
+        list.add(opt);
+    });
+    document.getElementById("noUsersMsg").innerText = "";
+}
+
+function loadSelectedUser(){
+    const sel = document.getElementById("userList").value;
+    if(sel !== ""){
+        selectedUserIndex = sel;
+        document.getElementById("adminEditArea").style.display="block";
+    } else {
+        document.getElementById("adminEditArea").style.display="none";
+    }
+}
+
+function adminUpdate(){
+    const newp = document.getElementById("adminNew").value;
+    const conf = document.getElementById("adminConfirm").value;
+    const msg = document.getElementById("adminMsg");
+    const users = getUsers();
+
+    if(!users[selectedUserIndex]) return msg.innerText="❌ Selected user not found!";
+    if(newp === "") return msg.innerText="❌ New password required!";
+    if(newp !== conf) return msg.innerText="❌ Passwords do not match!";
+
+    users[selectedUserIndex].password = newp;
+    saveUsers(users);
+    msg.style.color="green";
+    msg.innerText="✅ Password updated!";
+}
+</script>
+
+</body>
+</html>
